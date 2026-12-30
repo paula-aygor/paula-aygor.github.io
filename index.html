@@ -64,6 +64,15 @@ h2{font-size:clamp(28px,3.4vw,38px)!important}#brands h2{font-size:clamp(26px,3.
 @media(max-width:1000px){.hero-in{min-height:max(800px,min(100svh,960px));padding-bottom:36px}.hero-text{justify-content:flex-start;gap:12px;padding-top:12px}.hero-links{margin-top:auto}.intro{font-size:17px;max-width:520px}.hero-photo img{object-position:50% 72%}
 .hero:after{background:linear-gradient(180deg,rgba(28,24,20,.55),rgba(28,24,20,.38) 38%,rgba(28,24,20,0) 56%,rgba(28,24,20,0) 78%,rgba(28,24,20,.35))}}
 @media(max-width:1000px){.name{font-size:min(10.4vw,100px)!important}.hero-text{align-items:center;padding-top:20px}.intro{margin-top:0!important;text-align:center}.hero-links{justify-content:center}}
+.role{text-transform:uppercase;font-size:clamp(18px,2vw,28px)!important;letter-spacing:.42em;padding-left:.42em;line-height:1.4}
+.hero-links{margin-top:auto!important;align-self:stretch;justify-content:center}
+.about{background:#EDE5D5;color:#33281F}.about-in{max-width:1080px;margin:0 auto;padding:80px 24px;display:flex;align-items:center;justify-content:center;gap:48px 88px}
+.about-photo{flex:0 1 380px}.about-text{flex:0 1 460px}.about h2{margin:0 0 18px;line-height:1.1}.about p{margin:0;font-size:20px;line-height:1.65}
+@media(max-width:1000px){.role{font-size:min(3.9vw,26px)!important;letter-spacing:.3em;padding-left:.3em}}
+@media(max-width:760px){.about-in{flex-direction:column;padding:56px 24px;text-align:center}.about-photo{flex:none;width:min(100%,330px)}.about p{font-size:18px}}
+@media(max-width:480px){.hero .links{gap:12px!important}.hero nav{font-size:13px!important}}
+@media(min-width:1001px){.hero-links{justify-content:flex-start}}
+@media(max-width:370px){.hero nav>div:first-child{display:none}.hero .links{width:100%;justify-content:space-between}}
 </style>
 </head>
 <body>
@@ -74,12 +83,11 @@ h2{font-size:clamp(28px,3.4vw,38px)!important}#brands h2{font-size:clamp(26px,3.
 <div class="hero-in">
 <nav aria-label="Main">
 <div>UGC portfolio</div>
-<div class="links"><a href="#videos">Videos</a><a href="#brands">Brands</a><a href="#contact">Contact</a></div>
+<div class="links"><a href="#about">About</a><a href="#videos">Videos</a><a href="#brands">Brands</a><a href="#contact">Contact</a></div>
 </nav>
 <div class="hero-text">
 <h1 class="name">Paula Aygor</h1>
 <p class="role">Lifestyle UGC creator</p>
-<p class="intro">Creating aesthetic, high quality content for home &amp; lifestyle brands while building my dream home in sunny California.</p>
 <div class="hero-links">
 <a class="btn" href="mailto:paula.aygor@gmail.com?subject=UGC%20inquiry">Work with me</a>
 <a class="ig" href="https://www.instagram.com/paula.aygor/" aria-label="@paula.aygor on Instagram"><img src="instagram.svg" width="24" height="24" alt="">@paula.aygor</a>
@@ -87,6 +95,15 @@ h2{font-size:clamp(28px,3.4vw,38px)!important}#brands h2{font-size:clamp(26px,3.
 </div>
 </div>
 </header>
+<section id="about" class="about">
+<div class="about-in">
+<div class="about-photo"><div class="arch"><img src="paula-hero.jpg" width="1000" height="1250" loading="lazy" alt="Paula Aygor in a cream jacket"></div></div>
+<div class="about-text">
+<h2>About me</h2>
+<p>Creating aesthetic, high quality content for home &amp; lifestyle brands while building my dream home in sunny California.</p>
+</div>
+</div>
+</section>
 <section id="videos" class="videos">
 <h2 style="margin: 0 0 32px; font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: 40px; line-height: 1.1">Recent videos</h2>
 <div class="reels">
