@@ -45,6 +45,7 @@ h2{font-size:clamp(28px,3.4vw,38px)!important}#brands h2{font-size:clamp(26px,3.
 .touch-photos img:first-child{left:6px;top:8px;transform:rotate(-6deg)}
 .touch-photos img:last-child{left:160px;top:142px;transform:rotate(5deg)}
 @media(max-width:860px){.touch-photos{width:326px;height:392px}.touch-photos img{width:180px!important}.touch-photos img:last-child{left:138px;top:124px}}
+.reels video{border-radius:0!important;cursor:pointer}
 </style>
 </head>
 <body>
@@ -78,10 +79,10 @@ h2{font-size:clamp(28px,3.4vw,38px)!important}#brands h2{font-size:clamp(26px,3.
 <section id="videos" class="videos">
 <h2 style="margin: 0 0 32px; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 40px; line-height: 1.1">Recent videos</h2>
 <div class="reels">
-<div><video controls playsinline preload="metadata" src="video1.mp4" poster="cover1.jpg" aria-label="Recliner sofa review"></video><div class="logo"><img src="logo-flexispot.png" width="90" height="18" alt="FlexiSpot"></div><p class="feat">Featured on <a href="https://www.flexispot.com/" target="_blank" rel="noopener">flexispot.com</a></p></div>
-<div><video controls playsinline preload="metadata" src="video2.mp4" poster="cover2.jpg" aria-label="Cozy lighting at home"></video><div class="logo"><img src="logo-ezvalo.png" width="77" height="15" alt="EZVALO"></div></div>
-<div><video controls playsinline preload="metadata" src="video3.mp4" poster="cover3.jpg" aria-label="A hammock at the beach"></video><div class="logo"><img src="logo-liss.png" width="56" height="31" alt="LISS, Living in Sunshine"></div></div>
-<div><video controls playsinline preload="metadata" src="video4.mp4" poster="cover4.jpg" aria-label="Winter humidifier review"></video><div class="logo"><img src="logo-dreo.png" width="54" height="18" alt="Dreo"></div></div>
+<div><video muted loop tabindex="0" playsinline preload="metadata" src="video1.mp4" poster="cover1.jpg" aria-label="Recliner sofa review"></video><div class="logo"><img src="logo-flexispot.png" width="90" height="18" alt="FlexiSpot"></div><p class="feat">Featured on <a href="https://www.flexispot.com/" target="_blank" rel="noopener">flexispot.com</a></p></div>
+<div><video muted loop tabindex="0" playsinline preload="metadata" src="video2.mp4" poster="cover2.jpg" aria-label="Cozy lighting at home"></video><div class="logo"><img src="logo-ezvalo.png" width="77" height="15" alt="EZVALO"></div></div>
+<div><video muted loop tabindex="0" playsinline preload="metadata" src="video3.mp4" poster="cover3.jpg" aria-label="A hammock at the beach"></video><div class="logo"><img src="logo-liss.png" width="56" height="31" alt="LISS, Living in Sunshine"></div></div>
+<div><video muted loop tabindex="0" playsinline preload="metadata" src="video4.mp4" poster="cover4.jpg" aria-label="Winter humidifier review"></video><div class="logo"><img src="logo-dreo.png" width="54" height="18" alt="Dreo"></div></div>
 </div>
 </section>
 
@@ -146,8 +147,21 @@ h2{font-size:clamp(28px,3.4vw,38px)!important}#brands h2{font-size:clamp(26px,3.
 </section>
 </div>
 <script>
-const vids=document.querySelectorAll('video');
-vids.forEach(v=>v.addEventListener('play',()=>vids.forEach(o=>{if(o!==v)o.pause()})));
+const vids=[...document.querySelectorAll('video')];
+const stop=v=>{if(v.dataset.on){delete v.dataset.on;v.pause();v.muted=true;v.load()}};
+const start=(v,sound)=>{vids.forEach(o=>{if(o!==v)stop(o)});v.dataset.on=1;v.muted=!sound;v.play().catch(()=>{})};
+vids.forEach(v=>{
+  let touch=false;
+  v.addEventListener('pointerdown',e=>{touch=e.pointerType!=='mouse'});
+  v.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')start(v,false)});
+  v.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')stop(v)});
+  v.addEventListener('click',()=>{
+    if(!v.dataset.on)start(v,true);
+    else if(touch)stop(v);
+    else v.muted=!v.muted;
+  });
+  v.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();v.dataset.on?stop(v):start(v,true)}});
+});
 </script>
 </body>
 </html>
