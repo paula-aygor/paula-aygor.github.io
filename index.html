@@ -30,7 +30,7 @@ h2{font-size:clamp(40px,5vw,54px)!important}
 .logo{height:56px;display:flex;align-items:center;justify-content:center}.logo img{max-width:80%;object-fit:contain}
 @media(max-width:480px){.reels{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}.logo{height:48px}}
 .reels .feat{margin:-6px 0 0;font-size:14px;line-height:1.4;text-align:center}
-.arch{padding:12px;border:2px solid #33281F;border-radius:999px 999px 0 0}.arch img{display:block;width:100%;height:auto;border-radius:999px 999px 0 0}
+.arch{padding:12px;border:3px solid #FFFFFF;border-radius:999px 999px 0 0}.arch img{display:block;width:100%;height:auto;border-radius:999px 999px 0 0}
 .brands{list-style:none;margin:0 auto;padding:0;max-width:980px;display:flex;flex-wrap:wrap;justify-content:center;gap:20px 32px}
 .brands li{width:calc((100% - 128px)/5);height:64px;text-align:center;line-height:1.15;display:flex;align-items:center;justify-content:center;font-size:28px}.brands img{max-width:100%;height:auto}
 @media(max-width:760px){.brands{gap:14px 24px}.brands li{width:calc((100% - 48px)/3);font-size:20px}#brands h2{font-size:28px!important}}
@@ -39,6 +39,12 @@ h2{font-size:clamp(40px,5vw,54px)!important}
 .touch-links{display:flex;flex-direction:column;gap:18px}.touch-links a{display:flex;align-items:center;gap:16px;min-height:44px;font-size:22px;text-decoration:none}.touch-links a:hover{text-decoration:underline}
 .touch-photos{display:flex;gap:20px}.touch-photos img{display:block;width:210px;height:auto;border-radius:16px}
 @media(max-width:860px){.touch-row{flex-direction:column}.touch-photos{width:100%;justify-content:center;gap:14px}.touch-photos img{width:calc(50% - 7px);max-width:210px}.touch-links a{font-size:20px}}
+h2{font-size:clamp(28px,3.4vw,38px)!important}#brands h2{font-size:clamp(26px,3.4vw,38px)!important}
+.touch-photos{position:relative;display:block;width:372px;height:446px;flex:none}
+.touch-photos img{position:absolute;box-sizing:border-box;width:204px;max-width:none;padding:11px 11px 42px;background:#fff;border-radius:3px;box-shadow:0 1px 3px rgba(51,40,31,.22),0 10px 26px rgba(51,40,31,.2)}
+.touch-photos img:first-child{left:6px;top:8px;transform:rotate(-6deg)}
+.touch-photos img:last-child{left:160px;top:142px;transform:rotate(5deg)}
+@media(max-width:860px){.touch-photos{width:326px;height:392px}.touch-photos img{width:180px!important}.touch-photos img:last-child{left:138px;top:124px}}
 </style>
 </head>
 <body>
@@ -51,7 +57,6 @@ h2{font-size:clamp(40px,5vw,54px)!important}
 <div style="display: flex; flex-wrap: wrap; gap: 4px 24px; font-weight: 500">
 <a href="#videos" style="text-decoration: none; padding: 10px 0">Videos</a>
 <a href="#brands" style="text-decoration: none; padding: 10px 0">Brands</a>
-<a href="#about" style="text-decoration: none; padding: 10px 0">About</a>
 <a href="#contact" style="text-decoration: none; padding: 10px 0">Contact</a>
 </div>
 </nav>
@@ -80,9 +85,9 @@ h2{font-size:clamp(40px,5vw,54px)!important}
 </div>
 </section>
 
-<section id="brands" style="background: #EDE5D5; color: #33281F">
+<section id="brands" style="color: #33281F">
 <div style="max-width: 1180px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box">
-<h2 style="margin: 0 0 40px; font-family: 'Playfair Display', Georgia, serif; line-height: 1.1; text-align: center">PREVIOUSLY WORKED WITH</h2>
+<h2 style="margin: 0 0 40px; font-family: 'Playfair Display', Georgia, serif; line-height: 1.1; text-align: center">Previously worked with</h2>
 <ul class="brands">
 <li><img src="logo-shein.png" width="112" height="23" loading="lazy" alt="SHEIN"></li>
 <li><img src="logo-levis.png" width="76" height="31" loading="lazy" alt="Levi's"></li>
@@ -123,15 +128,8 @@ h2{font-size:clamp(40px,5vw,54px)!important}
 </div>
 </section>
 
-<section id="about" style="max-width: 1180px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 40px 64px">
-<div style="flex: 1 1 300px; min-width: 0; max-width: 440px"><img src="hero.jpg" width="1000" height="1250" loading="lazy" alt="Paula holding a small white lamp in her living room" style="display: block; width: 100%; height: auto; border-radius: 24px"></div>
-<div style="flex: 1.2 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 40px; line-height: 1.1">Hi, I'm Paula</h2>
-<p style="margin: 0; font-size: 20px; max-width: 700px">I make videos that feel like a recommendation from a friend. I handle the idea, script, filming and editing at home, then send files that are ready to post.</p>
-</div>
-</section>
 
-<section id="contact" style="background: #EDE5D5">
+<section id="contact">
 <div class="touch">
 <h2 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; line-height: 1.1; text-align: center">Let's get in touch</h2>
 <div class="touch-row">
